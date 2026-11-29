@@ -29,3 +29,21 @@ rule truth:
         printf '##fileformat=VCFv4.2\n##contig=<ID=chr20,length=64444167>\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n' > {output}
         awk 'BEGIN{{OFS="\t"; m["M"]="AC"; m["R"]="AG"; m["W"]="AT"; m["S"]="CG"; m["Y"]="CT"; m["K"]="GT"}} length($3)==1 && length($4)==1 {{ alt=$4; if ($4 in m) {{ alt=m[$4]; gsub($3,"",alt) }} if (length(alt)==1) print $1,$2,".",$3,alt,".","PASS","." }}' {input} >> {output}
         """
+
+rule benchmark:
+    input:
+        truth = "data/sm_truth9x.vcf",
+        calls = "data/sm_sim9x.vcf"
+    output:
+        "results_summary_9x.txt"
+    shell:
+        r"""
+        bgzip -c {input.truth} > data/sm_truth9x.vcf.gz
+        bcftools sort data/sm_truth9x.vcf.gz -Oz -o data/sm_truth9x.sorted.vcf.gz
+        bcftools index -f data/sm_truth9x.sorted.vcf.gz
+        bcftools view -v snps {input.calls} -Oz -o data/sm_calls9x.snps.vcf.gz
+        bcftools index -f data/sm_calls9x.snps.vcf.gz
+        rm -rf data/sm_isec9x
+        bcftools isec -p data/sm_isec9x data/sm_truth9x.sorted.vcf.gz data/sm_calls9x.snps.vcf.gz
+        python benchmark.py data/sm_isec9x/0002.vcf data/sm_isec9x/0001.vcf data/sm_isec9x/0000.vcf > {output}
+        """
