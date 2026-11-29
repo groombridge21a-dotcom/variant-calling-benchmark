@@ -1,5 +1,9 @@
 REF = "ref/chr20.fa"
 
+rule all:
+    input:
+        "results_summary_9x.txt"
+
 rule align:
     input:
         ref = REF,
