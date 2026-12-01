@@ -37,3 +37,11 @@ BWA 0.7.19, samtools, bcftools, wgsim, Python/matplotlib, Conda.
 
 ## Next steps
 Automate with Snakemake, compare callers (bcftools vs GATK/DeepVariant), and benchmark on real GIAB HG002 data with hap.py.
+
+## Results (9x)
+
+| Depth | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| 9x | 46,544 | 48 | 17,338 | 99.9% | 72.9% | 84.3% |
+
+Precision is very high, but about 27% of truth variants were missed.
