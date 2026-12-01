@@ -21,14 +21,6 @@ How does sequencing coverage affect SNP calling accuracy?
 
 ![Coverage benchmark](figures/coverage_benchmark.png)
 
-## Results (9x)
-
-| Depth | TP | FP | FN | Precision | Recall | F1 |
-|---|---|---|---|---|---|---|
-| 9x | 46,544 | 48 | 17,338 | 99.9% | 72.9% | 84.3% |
-
-Precision is very high, but about 27% of truth variants were missed.
-
 ## What I learned
 - Doubling coverage raised recall from 50% to 73% because more reads cover each planted SNP.
 - False positives fell from 1,259 to 48: with more reads, random sequencing errors are outvoted.
