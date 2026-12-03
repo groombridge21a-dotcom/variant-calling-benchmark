@@ -16,14 +16,14 @@ How does sequencing coverage affect SNP calling accuracy?
 
 | Coverage | True pos. | False pos. | False neg. | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|
-| ~4.6x | 32,271 | 1,259 | 32,040 | 96.2% | 50.2% | 66.0% |
+| ~4.6x | 31,975 | 1,208 | 31,907 | 96.4% | 50.1% | 65.9% |
 | ~9x | 46,544 | 48 | 17,338 | 99.9% | 72.9% | 84.3% |
 
 ![Coverage benchmark](figures/coverage_benchmark.png)
 
 ## What I learned
 - Doubling coverage raised recall from 50% to 73% because more reads cover each planted SNP.
-- False positives fell from 1,259 to 48: with more reads, random sequencing errors are outvoted.
+- False positives fell from 1,208 to 48: with more reads, random sequencing errors are outvoted.
 - Recall stays below 100% mainly because heterozygous SNPs need more depth than homozygous ones.
 - An empty VCF usually means a problem upstream, so check the BAM first.
 
@@ -31,6 +31,8 @@ How does sequencing coverage affect SNP calling accuracy?
 - Simulated reads, not real sequencing data; real data will be harder.
 - Only SNPs were benchmarked. Indels were too few to evaluate.
 - Exact allele matching only; no genotype comparison.
+
+- Both depths share one truth set: 4.6x is a half-subsample (samtools -s) of the seeded 9x reads (wgsim -S 42).
 
 ## Tools
 BWA 0.7.19, samtools, bcftools, wgsim, Python/matplotlib, Conda.
