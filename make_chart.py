@@ -2,7 +2,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 labels = ["Precision", "Recall", "F1"]
-a = [96.2, 50.2, 66.0]
+a = [96.4, 50.1, 65.9]
 b = [99.9, 72.9, 84.3]
 x = list(range(3))
 w = 0.38

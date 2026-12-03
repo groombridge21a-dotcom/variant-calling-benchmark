@@ -1,5 +1,15 @@
 REF = "ref/chr20.fa"
 
+rule simulate:
+    input:
+        REF
+    output:
+        r1 = "data/sim9x_1.fq",
+        r2 = "data/sim9x_2.fq",
+        truth = "data/sim9x-truth.txt"
+    shell:
+        "wgsim -N 2000000 -1 150 -2 150 -r 0.001 -R 0.0001 -S 42 {input} {output.r1} {output.r2} > {output.truth}"
+
 rule all:
     input:
         "results_summary_9x.txt"
