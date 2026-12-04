@@ -18,6 +18,7 @@ How does sequencing coverage affect SNP calling accuracy?
 |---|---|---|---|---|---|---|
 | ~4.6x | 31,975 | 1,208 | 31,907 | 96.4% | 50.1% | 65.9% |
 | ~9x | 46,544 | 48 | 17,338 | 99.9% | 72.9% | 84.3% |
+| ~18x | 58,347 | 0 | 5,535 | 100.0% | 91.3% | 95.5% |
 
 ![Coverage benchmark](figures/coverage_benchmark.png)
 
@@ -25,6 +26,7 @@ How does sequencing coverage affect SNP calling accuracy?
 - Doubling coverage raised recall from 50% to 73% because more reads cover each planted SNP.
 - False positives fell from 1,208 to 48: with more reads, random sequencing errors are outvoted.
 - Recall stays below 100% mainly because heterozygous SNPs need more depth than homozygous ones.
+- Recall kept rising at 18x (91.3%) with zero false positives, so even 18x has not reached a plateau.
 - An empty VCF usually means a problem upstream, so check the BAM first.
 
 ## Limitations
