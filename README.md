@@ -23,7 +23,7 @@ How does sequencing coverage affect SNP calling accuracy?
 ![Coverage benchmark](figures/coverage_benchmark.png)
 
 ## What I learned
-- Doubling coverage raised recall from 50% to 73% because more reads cover each planted SNP.
+- Each doubling of coverage raised recall: 50% to 73% to 91% because more reads cover each planted SNP.
 - False positives fell from 1,208 to 48: with more reads, random sequencing errors are outvoted.
 - Recall stays below 100% mainly because heterozygous SNPs need more depth than homozygous ones.
 - Recall kept rising at 18x (91.3%) with zero false positives, so even 18x has not reached a plateau.
