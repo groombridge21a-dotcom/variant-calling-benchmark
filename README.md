@@ -41,3 +41,13 @@ BWA 0.7.19, samtools, bcftools, wgsim, Python/matplotlib, Conda.
 
 ## Next steps
 Compare callers (bcftools vs GATK/DeepVariant), and benchmark on real GIAB HG002 data with hap.py.
+
+## How to reproduce
+
+```bash
+conda activate smk2   # needs bwa, samtools, bcftools, wgsim, snakemake, matplotlib
+snakemake --cores 4   # simulates reads (seed 42), aligns, calls, scores 4.6x/9x/18x
+python make_chart.py
+```
+
+All depths are scored against one truth set (wgsim -S 42); 4.6x is a half-subsample of the 9x BAM. The 18x alignment is the slowest step (about 20 minutes).
